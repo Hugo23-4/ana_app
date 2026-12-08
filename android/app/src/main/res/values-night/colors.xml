@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_bg">#0F172A</color>
+    <color name="ic_launcher_bg">#1E1B4B</color>
+    <color name="ana_primary">#6366F1</color>
+    <color name="ana_accent">#22D3EE</color>
+</resources>

@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Circular container badge -->
+    <path
+        android:fillColor="#4338CA"
+        android:pathData="M 48,6 A 42,42 0 1,1 47.9,6 Z" />
+    <!-- Stylized "A" for Ana -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 48,25 L 28,71 L 37,71 L 42,59 L 54,59 L 59,71 L 68,71 L 48,25 Z M 48,41 L 52,52 L 44,52 L 48,41 Z" />
+    <!-- Contextual Sparkle Icon -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M 66,22 Q 66,28 72,28 Q 66,28 66,34 Q 66,28 60,28 Q 66,28 66,22 Z" />
+</vector>

@@ -3,24 +3,23 @@ import '../../domain/entities/shopping_item.dart';
 
 class ShoppingItemModel extends ShoppingItem {
   ShoppingItemModel({
-    required String id,
-    required String name,
-    required int quantity,
-    String note = '',
-    String category = 'Otros',
-    bool isBought = false,
-    bool isRecurring = false,
-    required DateTime createdAt,
-  }) : super(
-          id: id,
-          name: name,
-          quantity: quantity,
-          note: note,
-          category: category,
-          isBought: isBought,
-          isRecurring: isRecurring,
-          createdAt: createdAt,
-        );
+    required super.id,
+    required super.name,
+    required super.quantity,
+    super.price,
+    super.note = '',
+    super.category = 'Otros',
+    super.isBought = false,
+    super.isRecurring = false,
+    required super.createdAt,
+  });
+
+  static DateTime _parseDate(dynamic value) {
+    if (value is Timestamp) return value.toDate();
+    if (value is String) return DateTime.tryParse(value) ?? DateTime.now();
+    if (value is DateTime) return value;
+    return DateTime.now();
+  }
 
   /// Crea un [ShoppingItemModel] a partir de un [DocumentSnapshot] de Firestore.
   factory ShoppingItemModel.fromSnapshot(DocumentSnapshot doc) {
@@ -30,13 +29,12 @@ class ShoppingItemModel extends ShoppingItem {
       id: doc.id,
       name: map['name'] ?? '',
       quantity: (map['quantity'] ?? 1) is int ? map['quantity'] : int.tryParse(map['quantity'].toString()) ?? 1,
+      price: (map['price'] as num?)?.toDouble(),
       note: map['note'] ?? '',
       category: map['category'] ?? 'Otros',
       isBought: map['isBought'] ?? false,
       isRecurring: map['isRecurring'] ?? false,
-      createdAt: map['createdAt'] is Timestamp 
-          ? (map['createdAt'] as Timestamp).toDate() 
-          : (map['createdAt'] ?? DateTime.now()),
+      createdAt: _parseDate(map['createdAt']),
     );
   }
 
@@ -46,6 +44,7 @@ class ShoppingItemModel extends ShoppingItem {
       id: item.id,
       name: item.name,
       quantity: item.quantity,
+      price: item.price,
       note: item.note,
       category: item.category,
       isBought: item.isBought,
@@ -59,6 +58,7 @@ class ShoppingItemModel extends ShoppingItem {
     return {
       'name': name,
       'quantity': quantity,
+      if (price != null) 'price': price,
       'note': note,
       'category': category,
       'isBought': isBought,
